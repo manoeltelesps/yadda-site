@@ -9,6 +9,8 @@
   <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" data-cor-tema="dark">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://manoeltelesps.github.io/yadda-site/suporte.html">
+  <link rel="alternate" hreflang="en" href="https://manoeltelesps.github.io/yadda-site/support.html">
   <link rel="stylesheet" href="estilo.css">
   <script>
     try { var t = localStorage.getItem("yadda-tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -19,6 +21,7 @@
   <script src="js/animacoes.js" defer></script>
   <script src="js/navbar.js" defer></script>
   <script src="js/tema.js" defer></script>
+  <script src="js/idioma.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -34,6 +37,11 @@
         <a href="suporte.html" aria-current="page">Suporte</a>
       </nav>
       <div class="nav__acoes">
+      <div class="tema idioma" role="group" aria-label="Idioma do site" data-ativo="pt">
+        <span class="tema__bolinha" aria-hidden="true"></span>
+        <a class="tema__opcao" draggable="false" href="suporte.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" aria-label="PT, Português" aria-current="true">PT</a>
+        <a class="tema__opcao" draggable="false" href="support.html" hreflang="en" lang="en" data-idioma="en" aria-label="EN, English">EN</a>
+      </div>
       <div class="tema" role="group" aria-label="Tema do site">
         <span class="tema__bolinha" aria-hidden="true"></span>
         <button type="button" class="tema__opcao" data-tema="light" aria-label="Claro" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
@@ -49,6 +57,14 @@
         <a data-item href="privacidade.html">Privacidade</a>
         <a data-item href="suporte.html" aria-current="page">Suporte</a>
       </nav>
+      <div class="nav-painel__tema" data-item>
+        <span>Idioma</span>
+      <div class="tema idioma" role="group" aria-label="Idioma do site" data-ativo="pt">
+        <span class="tema__bolinha" aria-hidden="true"></span>
+        <a class="tema__opcao" draggable="false" href="suporte.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" aria-label="PT, Português" aria-current="true">PT</a>
+        <a class="tema__opcao" draggable="false" href="support.html" hreflang="en" lang="en" data-idioma="en" aria-label="EN, English">EN</a>
+      </div>
+      </div>
       <div class="nav-painel__tema" data-item>
         <span>Tema</span>
       <div class="tema" role="group" aria-label="Tema do site">
@@ -117,6 +133,7 @@
           <a href="index.html">Início</a>
           <a href="privacidade.html">Privacidade</a>
           <a href="suporte.html" aria-current="page">Suporte</a>
+        <a href="https://apps.apple.com/br/app/yadda/id6828025204">App Store</a>
       </nav>
       <div class="rodape__contatos">
         <a class="rodape__contato" href="mailto:yadda.caa.app@gmail.com">yadda.caa.app@gmail.com</a>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · YADDA</title>
+  <meta name="description" content="Support and frequently asked questions for the YADDA app.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-cor-tema="light">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" data-cor-tema="dark">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://manoeltelesps.github.io/yadda-site/suporte.html">
+  <link rel="alternate" hreflang="en" href="https://manoeltelesps.github.io/yadda-site/support.html">
+  <link rel="stylesheet" href="estilo.css">
+  <script>
+    try { var t = localStorage.getItem("yadda-tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");
+  </script>
+  <script src="js/lenis-1.3.27.js" defer></script>
+  <script src="js/motion-14.6.0.js" defer></script>
+  <script src="js/animacoes.js" defer></script>
+  <script src="js/navbar.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/idioma.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Skip to content</a>
+  <div class="progresso" aria-hidden="true"></div>
+
+  <div class="nav-cena" data-largo="true" data-entra>
+    <header class="nav">
+      <span class="nav__vidro" aria-hidden="true"></span>
+      <a class="nav__marca" href="en.html" aria-label="YADDA, home"><img src="img/icone.png" alt="" width="32" height="32">YADDA</a>
+      <nav class="nav__links" aria-label="Site pages">
+        <a href="en.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html" aria-current="page">Support</a>
+      </nav>
+      <div class="nav__acoes">
+      <div class="tema idioma" role="group" aria-label="Site language" data-ativo="en">
+        <span class="tema__bolinha" aria-hidden="true"></span>
+        <a class="tema__opcao" draggable="false" href="suporte.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" aria-label="PT, Português">PT</a>
+        <a class="tema__opcao" draggable="false" href="support.html" hreflang="en" lang="en" data-idioma="en" aria-label="EN, English" aria-current="true">EN</a>
+      </div>
+      <div class="tema" role="group" aria-label="Site theme">
+        <span class="tema__bolinha" aria-hidden="true"></span>
+        <button type="button" class="tema__opcao" data-tema="light" aria-label="Light" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="tema__opcao" data-tema="dark" aria-label="Dark" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+      <a class="nav__cta" href="support.html">Contact us<svg class="nav__seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <button type="button" class="nav__menu" aria-expanded="false" aria-controls="nav-painel" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </header>
+    <div class="nav-painel" id="nav-painel" hidden>
+      <nav class="nav-painel__links" aria-label="Site pages">
+        <a data-item href="en.html">Home</a>
+        <a data-item href="privacy.html">Privacy</a>
+        <a data-item href="support.html" aria-current="page">Support</a>
+      </nav>
+      <div class="nav-painel__tema" data-item>
+        <span>Language</span>
+      <div class="tema idioma" role="group" aria-label="Site language" data-ativo="en">
+        <span class="tema__bolinha" aria-hidden="true"></span>
+        <a class="tema__opcao" draggable="false" href="suporte.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" aria-label="PT, Português">PT</a>
+        <a class="tema__opcao" draggable="false" href="support.html" hreflang="en" lang="en" data-idioma="en" aria-label="EN, English" aria-current="true">EN</a>
+      </div>
+      </div>
+      <div class="nav-painel__tema" data-item>
+        <span>Theme</span>
+      <div class="tema" role="group" aria-label="Site theme">
+        <span class="tema__bolinha" aria-hidden="true"></span>
+        <button type="button" class="tema__opcao" data-tema="light" aria-label="Light" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="tema__opcao" data-tema="dark" aria-label="Dark" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+      </div>
+      <a class="nav-painel__cta" data-item href="support.html">Contact us</a>
+    </div>
+  </div>
+
+  <main id="conteudo" class="conteudo leitura">
+    <h1 data-palavras>Support</h1>
+    <p class="apoio" data-entra>Need help with YADDA? Email us and tell us what happened, your iPad model, and your iPadOS version.</p>
+    <p data-entra><a class="botao botao--principal" href="mailto:yadda.caa.app@gmail.com?subject=YADDA%20Support">Send an email</a></p>
+    <p class="apoio" data-entra>You can also reach us on Instagram: <a href="https://www.instagram.com/yadda.caa/" rel="noopener">@yadda.caa</a>.</p>
+
+    <h2 data-revela>Frequently asked questions</h2>
+    <div class="perguntas" data-cascata>
+      <details>
+        <summary>How do I build and speak a phrase?</summary>
+        <p class="resposta">Tap the cards on the board in the order you want. They appear in the message bar at the bottom. You can also type. Then tap the play button to hear your message.</p>
+      </details>
+      <details>
+        <summary>How do I make a card with my own photo?</summary>
+        <p class="resposta">Tap the plus (+) button, choose Create card, and enter the word. Then choose Photos to pick an image, or Take photo to use the camera.</p>
+      </details>
+      <details>
+        <summary>How do I edit or delete a card?</summary>
+        <p class="resposta">Touch and hold a card on the board, then lift your finger without moving it. A menu opens with options to edit, duplicate, or delete the card, or add it to a folder.</p>
+      </details>
+      <details>
+        <summary>Can I change the voice?</summary>
+        <p class="resposta">Yes. In YADDA, open Settings to choose a voice and adjust the speaking rate. For a more natural voice, download an Enhanced English voice in the iPad Settings app (Accessibility &gt; Spoken Content &gt; Voices &gt; English). Menu names may vary by iPadOS version.</p>
+      </details>
+      <details>
+        <summary>How do I use YADDA in English?</summary>
+        <p class="resposta">The app’s menus and buttons follow your iPad language. If your iPad is in English but your vocabulary is in Portuguese, YADDA asks whether you want to change it. Choose Switch to English. The cards you created or edited are kept. If you chose Keep Portuguese and need help, email us.</p>
+      </details>
+      <details>
+        <summary>Does Listen Mode record what people say?</summary>
+        <p class="resposta">No. Speech is turned into text on your iPad, no audio is recorded, and the conversation is discarded when you leave the listening session. See our <a href="privacy.html">privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>Listen Mode isn’t understanding speech well. What can I do?</summary>
+        <p class="resposta">Check that your YADDA vocabulary is in the language being spoken. Connect to the internet the first time you use Listen Mode, so your iPad can download speech recognition. Background noise can also make speech harder to recognize. If Listen Mode can’t use the microphone, check YADDA’s microphone and speech recognition permissions in the iPad Settings app.</p>
+      </details>
+      <details>
+        <summary>How do I erase all my data?</summary>
+        <p class="resposta">In YADDA, open Settings and choose Erase Communicator data. This can’t be undone. Deleting the app from your iPad also removes its data from that iPad.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="conteudo rodape__fecho">
+      <div class="frase" role="group" aria-label="Example phrase. Tap a word to hear it." data-frase-revela>
+          <button type="button" data-palavra="independence">independence</button>
+          <button type="button" data-palavra="to">to</button>
+          <button type="button" data-palavra="communicate">communicate</button>
+        </div>
+    </div>
+    <div class="conteudo rodape__base">
+      <div class="rodape__marca">
+        <a class="nav__marca" href="en.html" aria-label="YADDA, home"><img src="img/icone.png" alt="" width="32" height="32">YADDA</a>
+        <p>Augmentative and Alternative Communication for iPad.</p>
+      </div>
+      <nav class="rodape__links" aria-label="Footer">
+          <a href="en.html">Home</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html" aria-current="page">Support</a>
+          <a href="https://apps.apple.com/us/app/id6828025204">App Store</a>
+      </nav>
+      <div class="rodape__contatos">
+        <a class="rodape__contato" href="mailto:yadda.caa.app@gmail.com">yadda.caa.app@gmail.com</a>
+        <a class="rodape__contato" href="https://www.instagram.com/yadda.caa/" rel="noopener" aria-label="YADDA on Instagram, @yadda.caa">Instagram @yadda.caa</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

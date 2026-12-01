@@ -10,7 +10,7 @@
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     var fala = new SpeechSynthesisUtterance(texto);
-    fala.lang = "pt-BR";
+    fala.lang = document.documentElement.lang || "pt-BR";
     window.speechSynthesis.speak(fala);
   }
   document.querySelectorAll("[data-palavra]").forEach(function (botao) {

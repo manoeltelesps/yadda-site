@@ -19,6 +19,8 @@
     ["depois", "depois", "blue"], ["dizer", "dizer", "green"], ["bom-dia", "bom dia", "pink"], ["banheiro", "banheiro", "orange"],
     ["mais", "mais", "blue"], ["agua", "água", "orange"], ["leite", "leite", "orange"], ["por-favor", "por favor", "pink"]
   ];
+  var INGLES = { "eu": "I", "ver": "see", "como": "how", "frio": "cold", "quem": "who", "la": "there", "comer": "eat", "aquilo": "that", "mesa": "table", "falar": "talk", "carro": "car", "legal": "cool", "jogar": "play", "casa": "home", "onde": "where", "beber": "drink", "antes": "before", "quente": "hot", "cafe": "coffee", "isto": "this", "nao": "no", "remedio": "medicine", "bonito": "beautiful", "querer": "want", "desculpa": "sorry", "celular": "phone", "quando": "when", "sua": "your", "depois": "after", "dizer": "say", "bom-dia": "good morning", "banheiro": "bathroom", "mais": "more", "agua": "water", "leite": "milk", "por-favor": "please" };
+  if (document.documentElement.lang.indexOf("en") === 0) CARDS.forEach(function (c) { c[1] = INGLES[c[0]]; });
   var COLUNAS = 9, LINHAS = 4;
   var CARD = 120, VAO = 20, PASSO = CARD + VAO, RAIO = 26;
   var W = COLUNAS * PASSO;

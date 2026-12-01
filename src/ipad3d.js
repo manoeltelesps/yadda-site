@@ -4,12 +4,13 @@
 // As molduras em CSS continuam na página como reserva e servem de âncora de posição.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Box3, Vector3,
-  TextureLoader, SRGBColorSpace, MeshBasicMaterial, PMREMGenerator, ACESFilmicToneMapping,
+  TextureLoader, VideoTexture, SRGBColorSpace, MeshBasicMaterial, PMREMGenerator, ACESFilmicToneMapping,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 const root = document.documentElement;
+const idioma = root.lang.startsWith("en") ? "-en" : "";
 const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ancoraA = document.querySelector("[data-ipad='prancha']");
 const ancoraB = document.querySelector("[data-ipad='escuta']");
@@ -59,8 +60,8 @@ async function iniciar() {
 
   const [gltf, texPrancha, texEscuta] = await Promise.all([
     new GLTFLoader().loadAsync("img/ipad.glb"),
-    carregaTextura(leve ? "img/prancha-1024.jpg" : "img/prancha.jpg"),
-    carregaTextura(leve ? "img/escuta-1024.jpg" : "img/escuta.jpg"),
+    carregaTextura(`img/prancha${idioma}${leve ? "-1024" : ""}.jpg`),
+    carregaTextura(`img/escuta${idioma}${leve ? "-1024" : ""}.jpg`),
   ]);
 
   // Centraliza o modelo e deita o iPad (o original vem de pé).
@@ -76,17 +77,34 @@ async function iniciar() {
 
   // A tela mistura a prancha e a Escuta, para a troca ser um esmaecer suave.
   const troca = { value: 0 };
+  // O vídeo do tutorial entra por cima da imagem da Escuta quando o primeiro quadro está pronto.
+  const video = document.getElementById("video-escuta");
+  const texVideo = video ? new VideoTexture(video) : texEscuta;
+  if (video) { texVideo.colorSpace = SRGBColorSpace; texVideo.flipY = false; }
+  const temVideo = { value: 0 };
   const tela = new MeshBasicMaterial({ map: texPrancha, toneMapped: false });
   tela.onBeforeCompile = (shader) => {
     shader.uniforms.mapaEscuta = { value: texEscuta };
     shader.uniforms.troca = troca;
+    shader.uniforms.mapaVideo = { value: texVideo };
+    shader.uniforms.temVideo = temVideo;
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nuniform sampler2D mapaEscuta;\nuniform float troca;")
+      .replace("#include <common>", "#include <common>\nuniform sampler2D mapaEscuta;\nuniform sampler2D mapaVideo;\nuniform float troca;\nuniform float temVideo;")
       .replace("#include <map_fragment>",
-        "vec4 sampledDiffuseColor = mix(texture2D(map, vMapUv), texture2D(mapaEscuta, vMapUv), troca);\ndiffuseColor *= sampledDiffuseColor;");
+        // A textura de vídeo chega em sRGB, e o three só converte a do map.
+        "vec4 corEscuta = mix(texture2D(mapaEscuta, vMapUv), sRGBTransferEOTF(texture2D(mapaVideo, vMapUv)), temVideo);\nvec4 sampledDiffuseColor = mix(texture2D(map, vMapUv), corEscuta, troca);\ndiffuseColor *= sampledDiffuseColor;");
   };
   modelo.traverse((o) => {
-    if (o.isMesh && o.material && o.material.name === "screen") o.material = tela;
+    if (!o.isMesh || !o.material || o.material.name !== "screen") return;
+    o.material = tela;
+    // O modelo só usa uma parte da imagem e cortava as laterais. Estica as coordenadas para mostrar a tela inteira.
+    const uv = o.geometry.attributes.uv;
+    let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+    for (let i = 0; i < uv.count; i++) {
+      u0 = Math.min(u0, uv.getX(i)); u1 = Math.max(u1, uv.getX(i));
+      v0 = Math.min(v0, uv.getY(i)); v1 = Math.max(v1, uv.getY(i));
+    }
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - u0) / (u1 - u0), (uv.getY(i) - v0) / (v1 - v0));
   });
 
   const ipad = new Group();
@@ -118,6 +136,13 @@ async function iniciar() {
     rodando = true;
     estado.ultimo = performance.now();
     requestAnimationFrame(quadro);
+  }
+  // Cada quadro novo do vídeo pede um desenho. Com o vídeo pausado, a GPU volta a descansar.
+  const temRVFC = !!video && "requestVideoFrameCallback" in video;
+  if (video) {
+    const novoQuadro = () => { temVideo.value = 1; acordar(); if (temRVFC) video.requestVideoFrameCallback(novoQuadro); };
+    if (temRVFC) video.requestVideoFrameCallback(novoQuadro);
+    else video.addEventListener("playing", novoQuadro);
   }
   window.addEventListener("scroll", acordar, { passive: true });
   window.addEventListener("resize", () => { tamanhoTela(); acordar(); });
@@ -188,7 +213,8 @@ async function iniciar() {
 
     const assentado = Math.abs(bruto - estado.progresso) < 0.0005 && e >= 1 &&
       Math.abs(alvo.mx - estado.mx) < 0.001 && Math.abs(alvo.my - estado.my) < 0.001;
-    if (assentado) { rodando = false; return; }
+    const videoSemAviso = video && !temRVFC && !video.paused;
+    if (assentado && !videoSemAviso) { rodando = false; return; }
     requestAnimationFrame(quadro);
   }
 

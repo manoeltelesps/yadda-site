@@ -6,7 +6,7 @@
   var root = document.documentElement;
   var sistema = matchMedia("(prefers-color-scheme: dark)");
   var reduzir = matchMedia("(prefers-reduced-motion: reduce)");
-  var grupos = document.querySelectorAll(".tema");
+  var grupos = document.querySelectorAll(".tema:not(.idioma)");
   var CORES = { light: "#ffffff", dark: "#111113" };
 
   function atual() { return root.dataset.theme || (sistema.matches ? "dark" : "light"); }

@@ -508,9 +508,13 @@ body { padding-top: var(--nav-reserva); }
   cursor: grab;
 }
 .tema[data-ativo="dark"] .tema__bolinha { transform: translateX(var(--tema-arrasto, calc(var(--tema-opcao) + 2px))); }
+/* Seletor de idioma: mesma bolinha, com PT e EN */
+.idioma .tema__opcao { font-size: 12px; font-weight: 700; line-height: 1; text-decoration: none; }
+.idioma .tema__opcao[aria-current="true"] { color: var(--color-text); }
+.idioma[data-ativo="en"] .tema__bolinha { transform: translateX(var(--tema-arrasto, calc(var(--tema-opcao) + 2px))); }
 .tema--arrastando .tema__bolinha { transition: none; cursor: grabbing; }
 
-/* Em breve na App Store: botão desativado, contorno */
+/* Botão de contorno */
 .loja {
   display: inline-flex;
   align-items: center;
@@ -524,8 +528,11 @@ body { padding-top: var(--nav-reserva); }
   color: var(--loja-texto);
   font: inherit;
   font-weight: 600;
-  cursor: not-allowed;
+  text-decoration: none;
+  cursor: pointer;
 }
+.loja[hidden] { display: none; }
+.botao--loja { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); }
 .loja__logo { flex: none; margin-top: -2px; }
 
 .abertura__acoes {
@@ -721,11 +728,12 @@ p { margin: 0; }
   box-shadow: var(--shadow-shot);
   will-change: transform;
 }
-.ipad img { border-radius: var(--radius-md); }
+.ipad video { display: block; width: 100%; height: auto; }
+.ipad img, .ipad video { border-radius: var(--radius-md); }
 
 @media (min-width: 768px) {
   .ipad { padding: var(--space-4); border-radius: var(--radius-xl); }
-  .ipad img { border-radius: var(--radius-lg); }
+  .ipad img, .ipad video { border-radius: var(--radius-lg); }
 }
 
 /* iPad 3D: o canvas cobre a tela, e as molduras viram só âncoras de posição */
@@ -741,7 +749,7 @@ p { margin: 0; }
   opacity: 0;
 }
 .tres [data-ipad] { background: transparent; box-shadow: none; }
-.tres [data-ipad] img { opacity: 0; }
+.tres [data-ipad] img, .tres [data-ipad] video { opacity: 0; }
 
 /* Barra de progresso da leitura, nas cores dos cards */
 .progresso {

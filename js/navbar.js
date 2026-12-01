@@ -3,6 +3,8 @@
 (function () {
   "use strict";
 
+  var ingles = document.documentElement.lang.indexOf("en") === 0;
+
   var cena = document.querySelector(".nav-cena");
   if (!cena) return;
   var botao = cena.querySelector(".nav__menu");
@@ -34,7 +36,7 @@
     aberto = true;
     painel.hidden = false;
     botao.setAttribute("aria-expanded", "true");
-    botao.setAttribute("aria-label", "Fechar menu");
+    botao.setAttribute("aria-label", ingles ? "Close menu" : "Fechar menu");
     if (M && !reduzir.matches) {
       M.animate(painel, { opacity: [0, 1], y: [-12, 0], scaleY: [0.92, 1] }, { duration: 0.34, ease: ease });
       M.animate(itens, { opacity: [0, 1], y: [10, 0] }, { duration: 0.36, ease: ease, delay: M.stagger(0.06, { startDelay: 0.1 }) });
@@ -44,7 +46,7 @@
     if (!aberto) return;
     aberto = false;
     botao.setAttribute("aria-expanded", "false");
-    botao.setAttribute("aria-label", "Abrir menu");
+    botao.setAttribute("aria-label", ingles ? "Open menu" : "Abrir menu");
     if (devolverFoco) botao.focus();
     if (M && !reduzir.matches) {
       M.animate(painel, { opacity: 0, y: -8, scaleY: 0.96 }, { duration: 0.18, ease: ease })

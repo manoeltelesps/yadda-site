@@ -9,6 +9,8 @@
   <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" data-cor-tema="dark">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="https://manoeltelesps.github.io/yadda-site/">
+  <link rel="alternate" hreflang="en" href="https://manoeltelesps.github.io/yadda-site/en.html">
   <link rel="stylesheet" href="estilo.css">
   <script>
     try { var t = localStorage.getItem("yadda-tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -19,8 +21,10 @@
   <script src="js/animacoes.js" defer></script>
   <script src="js/navbar.js" defer></script>
   <script src="js/tema.js" defer></script>
+  <script src="js/idioma.js" defer></script>
   <script src="js/mosaico.js" defer></script>
   <script src="js/pausa.js" defer></script>
+  <script src="js/video-escuta.js" defer></script>
   <script src="js/ipad3d.js" type="module"></script>
 </head>
 <body>
@@ -37,6 +41,11 @@
         <a href="suporte.html">Suporte</a>
       </nav>
       <div class="nav__acoes">
+      <div class="tema idioma" role="group" aria-label="Idioma do site" data-ativo="pt">
+        <span class="tema__bolinha" aria-hidden="true"></span>
+        <a class="tema__opcao" draggable="false" href="index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" aria-label="PT, Português" aria-current="true">PT</a>
+        <a class="tema__opcao" draggable="false" href="en.html" hreflang="en" lang="en" data-idioma="en" aria-label="EN, English">EN</a>
+      </div>
       <div class="tema" role="group" aria-label="Tema do site">
         <span class="tema__bolinha" aria-hidden="true"></span>
         <button type="button" class="tema__opcao" data-tema="light" aria-label="Claro" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
@@ -52,6 +61,14 @@
         <a data-item href="privacidade.html">Privacidade</a>
         <a data-item href="suporte.html">Suporte</a>
       </nav>
+      <div class="nav-painel__tema" data-item>
+        <span>Idioma</span>
+      <div class="tema idioma" role="group" aria-label="Idioma do site" data-ativo="pt">
+        <span class="tema__bolinha" aria-hidden="true"></span>
+        <a class="tema__opcao" draggable="false" href="index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" aria-label="PT, Português" aria-current="true">PT</a>
+        <a class="tema__opcao" draggable="false" href="en.html" hreflang="en" lang="en" data-idioma="en" aria-label="EN, English">EN</a>
+      </div>
+      </div>
       <div class="nav-painel__tema" data-item>
         <span>Tema</span>
       <div class="tema" role="group" aria-label="Tema do site">
@@ -72,13 +89,13 @@
         <h1 data-palavras>Comunicação do seu jeito</h1>
         <p class="apoio" data-entra>O YADDA é um app de Comunicação Aumentativa e Alternativa para iPad. Toque nos cards, monte a frase e o iPad fala por você.</p>
         <div class="abertura__acoes" data-entra>
-          <a class="botao botao--principal" href="suporte.html">Fale com a gente</a>
-          <button type="button" class="loja loja--hero" disabled><svg class="loja__logo" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>Em breve na App Store</span></button>
+          <a class="botao botao--principal botao--loja" href="https://apps.apple.com/br/app/yadda/id6828025204"><svg class="loja__logo" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>Baixar na App Store</span></a>
+          <a class="loja loja--hero" href="suporte.html">Fale com a gente</a>
         </div>
       </div>
       <div class="palco" data-entra>
         <figure class="ipad" data-inclina data-ipad="prancha">
-          <img src="img/prancha.jpg" width="2048" height="1536" alt="Prancha do YADDA no iPad deitado, com cards coloridos de palavras organizados em colunas por cor e a frase autonomia para se comunicar escrita na barra de baixo, com sugestões de próximas palavras.">
+          <img src="img/prancha.jpg" width="2048" height="1536" alt="Prancha do YADDA no iPad deitado, com cards coloridos e ilustrados, pastas à direita e a frase Eu quero água escrita na barra de baixo, com sugestões de próximas palavras.">
         </figure>
       </div>
     </section>
@@ -90,9 +107,10 @@
         <h2 id="titulo-escuta">Modo Escuta</h2>
         <p class="apoio">O YADDA ouve a conversa e sugere palavras para você responder mais rápido.</p>
         <p>A fala vira texto no próprio iPad. Nenhum áudio é gravado e a conversa é apagada quando a escuta termina.</p>
+        <p><button type="button" class="loja" data-video-botao hidden>Pausar vídeo</button></p>
       </div>
       <figure class="ipad" data-revela data-ipad="escuta">
-        <img src="img/escuta.jpg" width="2048" height="1536" alt="Tela do Modo Escuta no iPad deitado, com uma esfera colorida no centro e o botão para permitir o microfone e a fala." loading="lazy">
+        <video id="video-escuta" src="video/escuta-tutorial.mp4" poster="img/escuta.jpg" width="1440" height="1080" muted loop playsinline controls preload="none" aria-label="Tutorial do Modo Escuta, sem som: tocar nas palavras para montar a resposta, pedir mais palavras e salvar a resposta como card."></video>
       </figure>
     </section>
 
@@ -161,6 +179,7 @@
           <a href="index.html" aria-current="page">Início</a>
           <a href="privacidade.html">Privacidade</a>
           <a href="suporte.html">Suporte</a>
+        <a href="https://apps.apple.com/br/app/yadda/id6828025204">App Store</a>
       </nav>
       <div class="rodape__contatos">
         <a class="rodape__contato" href="mailto:yadda.caa.app@gmail.com">yadda.caa.app@gmail.com</a>
